@@ -1,0 +1,48 @@
+Changelog: VLMN Defender → VLMN Project Sentinel
+1. Interfejs Użytkownika (UI/UX)
+Nowoczesne przełączniki (Toggle Switches): Standardowe Checkboxy zostały zastąpione animowanymi przełącznikami w stylu iOS, co nadaje aplikacji nowoczesny wygląd.
+
+System dynamicznych opisów: Dodano panel opisu na górze okna. Kliknięcie etykiety dowolnej opcji wyświetla teraz szczegółowe wyjaśnienie, co dana funkcja robi (bezpieczeństwo vs. wydajność).
+
+Rozszerzona architektura kart: Dodano dedykowaną kartę "Optymalizacja", oddzielając funkcje czysto techniczne/gamingowe od zabezpieczeń.
+
+Responsywność: Poprawiono style CSS (QSS), dodając lepsze podświetlenia (tzw. light blue accent) i płynniejsze przejścia.
+
+2. Nowe Funkcjonalności (Systemowe)
+Inteligentna detekcja stanów: Pierwsza wersja tylko wysyłała komendy. Druga wersja odczytuje rejestr i ustawienia systemu przy starcie. Dzięki temu przełączniki od razu pokazują, co jest już włączone w Twoim Windowsie.
+
+Prywatny DNS (AdGuard): Dodano możliwość szybkiej zmiany serwerów DNS na AdGuard, co pozwala na blokowanie reklam i złośliwych witryn na poziomie sieciowym.
+
+Zaawansowana Optymalizacja Wydajności:
+
+GPU Scheduling: Przełącznik dla sprzętowego harmonogramu GPU.
+
+Ultimate Performance: Możliwość odblokowania i aktywacji ukrytego planu zasilania "Najwyższa wydajność".
+
+Game Mode: Szybkie włączanie trybu gry Windows.
+
+Optymalizacja NVMe/SSD: Wyłączenie zapisu daty ostatniego dostępu i nazw 8.3 (zwiększa żywotność i szybkość dysku).
+
+Rozszerzone Bezpieczeństwo:
+
+Blokada Remote Registry (Zdalny rejestr).
+
+Blokada Remote Assistance (Pomoc zdalna).
+
+Opcja "Pokaż rozszerzenia plików" (chroni przed wirusami udającymi inne pliki, np. zdjęcie.jpg.exe).
+
+3. Ulepszenia Techniczne (Kod)
+Wielowątkowość (Multi-threading): Skrypt używa teraz oddzielnych wątków dla sprawdzania stanu (StateCheckThread) oraz dla wykonywania akcji (QuickActionThread). Dzięki temu interfejs nigdy się nie "mrozi".
+
+Zautomatyzowane czyszczenie (FlushDNS): Do skryptu startowego czyszczącego pliki tymczasowe dodano komendę ipconfig /flushdns.
+
+Mapowanie Akcji (Action Map): Kod został zrefaktoryzowany — zamiast długich instrukcji if/else, użyto słownika ACTION_MAP, co pozwala na łatwe dodawanie nowych funkcji i obsługę zarówno włączania, jak i cofania (wyłączania) zmian.
+
+Bezpieczniejsze wykonywanie komend: Dodano limity czasu (timeouts) dla procesów PowerShell, zapobiegając zawieszaniu się aplikacji przy błędach systemowych.
+
+4. Poprawki Błędów (Bugfixes)
+Naprawiono problem z ucinaniem tytułów w ramkach QGroupBox.
+
+Poprawiono wykrywanie uprawnień administratora przy restartowaniu aplikacji.
+
+Usprawniono mechanizm tworzenia punktów przywracania.
