@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Build
+build/
+dist/
+*.spec.bak
+
+# Artefakty dekompilacji oryginalnego pliku (nie wchodza do repo)
+VLMN.Project.Sentinel.exe_extracted/
+
+# Materialy zrodlowe playbooka (wejsciowe dla konfiguratora instalatora).
+# Nie wchodza do repo - katalog jest wykrywany po strukturze
+# (Configuration/custom.yml + Executables), nie po nazwie.
+_xos_extract/
+playbook-source/
+installer-source/
+pycdc-src/
+pycdc-build/
+patches/
+recovered/
+decompiled_raw.py
+disasm*.txt
+xdis.txt
+strings_dump.txt
+archive.txt
+build.log
+build-debug.log
+shots/
+
+# System
+Thumbs.db
+Desktop.ini
+.DS_Store

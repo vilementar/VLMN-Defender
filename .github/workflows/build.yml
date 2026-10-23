@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalacja zależności
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Build wydaniowy
+        run: python tools/build.py
+
+      - name: Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: VLMN.Project.Sentinel
+          path: dist/VLMN.Project.Sentinel.exe
+          if-no-files-found: error
+
+      - name: Wydanie GitHub
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/VLMN.Project.Sentinel.exe
+          generate_release_notes: true

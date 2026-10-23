@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalacja zależności
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Kompilacja źródeł
+        run: python -m compileall -q sentinel tests tools
+
+      - name: Testy
+        run: python -m pytest -q
+
+      - name: Audyt tłumaczeń
+        run: python tools/check_i18n.py --strict

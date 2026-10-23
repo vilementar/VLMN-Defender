@@ -1,0 +1,57 @@
+name: Błąd
+description: Zgłoś błąd działania aplikacji
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nie publikuj kluczy, tokenów ani danych osobowych.
+
+  - type: input
+    id: version
+    attributes:
+      label: Wersja aplikacji
+      description: Widoczna w tytule okna, np. 2.0.0.
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Wersja Windows
+      description: Wynik polecenia `winver`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki do odtworzenia
+      placeholder: |
+        1. Uruchom aplikację...
+        2. Otwórz zakładkę...
+        3. Kliknij...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwane zachowanie
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Rzeczywiste zachowanie
+      description: Dołącz fragment `history.jsonl`, jeśli to możliwe.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logi lub zrzuty ekranu
+      render: shell

@@ -1,0 +1,19 @@
+# Zaleznosci VLMN Project Sentinel (Python 3.14)
+#
+# Instalacja:  py -3.14 -m pip install -r requirements.txt
+#
+# Aplikacja celowo nie ma innych zaleznosci niz PyQt6: cala logika systemowa
+# opiera sie na winreg, subprocess i wywolaniach PowerShell/cmdletow Windows,
+# a nie na zewnetrznych bibliotekach. Dzieki temu build jest maly, a dzialanie
+# nie zalezy od wersji pakietow firm trzecich.
+
+PyQt6>=6.8,<7
+
+# Build do .exe
+pyinstaller>=6.11
+
+# Generowanie ikony assets/vlmn.ico (tools/make_icon.py)
+pillow>=10
+
+# Testy
+pytest>=8

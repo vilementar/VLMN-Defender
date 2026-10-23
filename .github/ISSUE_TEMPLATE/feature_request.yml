@@ -1,0 +1,29 @@
+name: Propozycja
+description: Zaproponuj nową funkcję lub opcję
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Jaki problem rozwiązuje propozycja?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proponowane rozwiązanie
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Czy funkcja zmienia ustawienia systemu?
+      options:
+        - "Tak, ale są odwracalne"
+        - "Tak, ryzykowne"
+        - "Nie, tylko interfejs"
+    validations:
+      required: true
