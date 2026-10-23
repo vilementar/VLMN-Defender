@@ -1,16 +1,9 @@
-# VLMN Project Sentinel
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
     <img src="assets/banner-dark.png" alt="VLMN Project Sentinel" width="900">
   </picture>
-</p>
-
-<p align="center">
-  <b>Prywatność. Bezpieczeństwo. Wydajność.</b><br>
-  Natywny klient Windows 10/11 do świadomego sterowania systemem.
 </p>
 
 <p align="center">
